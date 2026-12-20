@@ -46,7 +46,7 @@ jobs:
         options: --health-cmd "pg_isready -U app" --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv venv && uv pip install -e ".[dev]"
       - run: uv run ruff check src tests migrations
       - run: uv run ruff format --check src tests
@@ -65,7 +65,7 @@ jobs:
         working-directory: workflows/pipeline-worker
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv venv && uv pip install -e ".[dev]"
       - run: uv run ruff check src tests
       - run: uv run pytest -q   # includes Temporal time-skipping workflow tests
@@ -121,7 +121,7 @@ jobs:
       # Blocking. Baseline: 0 failures; every exception is an inline
       # `#checkov:skip=ID:reason` next to the code it justifies.
       - name: Policy-as-code (Checkov)
-        uses: bridgecrewio/checkov-action@b17b606d6ec72bb8ba5721ad5b7e340b80a9fc39 # v12.3142.0
+        uses: bridgecrewio/checkov-action@172e92467db810283fc976574dcdd08a704bc432 # v12.3151.0
         with:
           directory: terraform
           framework: terraform
@@ -162,7 +162,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with: { terraform_version: 1.9.8 }
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
           aws-region: us-east-1
@@ -173,7 +173,7 @@ jobs:
           terraform init -input=false
           terraform plan -input=false -no-color -lock=false -out=tfplan \
             -var-file=prod.tfvars | tee plan.txt
-      - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+      - uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           header: tf-plan-prod
           path: terraform/envs/prod/plan.txt
